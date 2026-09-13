@@ -1,5 +1,5 @@
-# scRefine
-A package for iterative clustering based on CONCORD and weighted t-tests.
+![logo](images/scRefine_logo.png)
+# scRefine: scRNA-seq clustering and integration with minimal assumptions
 
 To install:
 ```
