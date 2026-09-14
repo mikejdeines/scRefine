@@ -36,4 +36,4 @@ dependencies = [
 ]
 
 [tool.setuptools]
-packages = ["pyiterative"]
+packages = ["screfine"]
