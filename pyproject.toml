@@ -1,26 +1,27 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pyIterative"
+name = "scRefine"
 version = "0.1.0"
 description = "A package for iterative clustering based on CONCORD and weighted t-tests."
 readme = "README.md"
 requires-python = ">=3.9"
-license = {text = "MIT"}
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 authors = [
     {name = "Michael J. Deines", email = "deines@purdue.edu"}
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: MacOS",
     "Operating System :: POSIX :: Linux",
 ]
 
 dependencies = [
-    "scanpy",
+    "scanpy[skmisc]",
+    "anndata",
     "pandas>=2.0.1,<3.0",
     "igraph",
     "leidenalg",
@@ -35,5 +36,11 @@ dependencies = [
     "joblib>=1.5.0"
 ]
 
-[tool.setuptools]
-packages = ["screfine"]
+[project.urls]
+Repository = "https://github.com/mikejdeines/scRefine"
+Issues = "https://github.com/mikejdeines/scRefine/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["screfine*"]
+namespaces = false

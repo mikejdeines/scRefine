@@ -1,11 +1,9 @@
-![logo](images/scRefine_logo.png)
+![logo](https://raw.githubusercontent.com/mikejdeines/scRefine/main/images/scRefine_logo.png)
 # scRefine: scRNA-seq clustering and integration with minimal assumptions
 
 To install:
-```
-git clone https://github.com/mikejdeines/scRefine
-cd scRefine
-pip install .
+```sh
+pip install scRefine
 ```
 
 All cells begin in the same cluster.
@@ -27,11 +25,11 @@ Clustering iterations are performed until no new clusters are found.
 
 After the final iteration, all clusters are checked to make sure they are seperable by DE score.
 
-Raw counts do not need to be stored in `adata.raw`. By default, pyIterative looks for raw counts in
+Raw counts do not need to be stored in `adata.raw`. By default, scRefine looks for raw counts in
 `adata.layers["counts"]` for HVG selection and DE testing, then falls back to `adata.raw.X` and finally
 `adata.X`. If your count layer uses another name, pass it with `counts_layer="your_layer"`.
 
-CONCORD can run with its chunked loader for backed/on-disk AnnData. pyIterative enables this automatically
+CONCORD can run with its chunked loader for backed/on-disk AnnData. scRefine enables this automatically
 when `adata.isbacked` is true, or you can set `concord_chunked=True` and control the chunk size with
 `concord_chunk_size`. Scanpy HVG, graph construction, and DE steps still materialize cluster slices; for
 backed AnnData these reads can be staged with `backed_load_chunk_size`.
