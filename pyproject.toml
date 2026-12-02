@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scRefine"
-version = "0.1.0"
+version = "1.0.0"
 description = "A package for iterative clustering based on CONCORD and weighted t-tests."
 readme = "README.md"
 requires-python = ">=3.9"
